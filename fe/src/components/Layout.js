@@ -31,10 +31,12 @@ import {
   ExitToApp as LogoutIcon,
   KeyboardArrowDown,
   NotificationsNoneOutlined as NotificationsIcon,
+  Search as SearchIcon,
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
+import CommandPalette from './CommandPalette';
 
 const drawerWidth = 270;
 
@@ -140,7 +142,7 @@ const Layout = ({ children }) => {
         }}
       >
         <Toolbar sx={{ minHeight: '64px !important', px: 3 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexGrow: 1 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
             <Box
               component="img"
               src="/logo.png"
@@ -166,39 +168,63 @@ const Layout = ({ children }) => {
             </Typography>
           </Box>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            <IconButton
+          <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: 'center', px: 4 }}>
+            <Box
+              onClick={() => setCommandPaletteOpen(true)}
               sx={{
-                color: 'text.secondary',
+                display: { xs: 'none', md: 'flex' },
+                alignItems: 'center',
+                gap: 1.5,
+                px: 3,
+                py: 1.25,
+                maxWidth: 480,
+                width: '100%',
+                background: 'rgba(255, 255, 255, 0.6)',
+                backdropFilter: 'blur(10px)',
+                border: '1px solid',
+                borderColor: 'rgba(99, 102, 241, 0.15)',
+                borderRadius: '10px',
+                cursor: 'pointer',
                 transition: 'all 0.2s ease',
                 '&:hover': {
-                  bgcolor: 'rgba(99, 102, 241, 0.08)',
-                  transform: 'scale(1.05)',
+                  background: 'rgba(255, 255, 255, 0.8)',
+                  borderColor: 'rgba(99, 102, 241, 0.3)',
+                  boxShadow: '0 4px 12px rgba(99, 102, 241, 0.1)',
                 },
               }}
             >
-              <Badge badgeContent={3} color="error">
-                <NotificationsIcon />
-              </Badge>
-            </IconButton>
+              <SearchIcon sx={{ fontSize: 20, color: '#9CA3AF' }} />
+              <Typography
+                sx={{
+                  fontSize: '0.875rem',
+                  color: '#9CA3AF',
+                  flexGrow: 1,
+                  fontWeight: 500,
+                }}
+              >
+                Search...
+              </Typography>
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 0.5,
+                  px: 1.5,
+                  py: 0.5,
+                  background: 'rgba(99, 102, 241, 0.08)',
+                  borderRadius: '6px',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  color: '#6366f1',
+                }}
+              >
+                <span>⌘</span>
+                <span>K</span>
+              </Box>
+            </Box>
+          </Box>
 
-            <Button
-              variant="contained"
-              sx={{
-                textTransform: 'none',
-                px: 3,
-                py: 1,
-                background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
-                boxShadow: 'none',
-                fontWeight: 600,
-                '&:hover': {
-                  boxShadow: '0 4px 12px rgba(99, 102, 241, 0.3)',
-                },
-              }}
-            >
-              PGOwner
-            </Button>
-
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
             <Button
               onClick={handleMenuOpen}
               sx={{
@@ -265,11 +291,20 @@ const Layout = ({ children }) => {
                 navigate('/profile');
                 handleMenuClose();
               }}
+              sx={{
+                py: 1.5,
+                px: 2,
+                '&:hover': {
+                  bgcolor: 'rgba(99, 102, 241, 0.08)',
+                },
+              }}
             >
               <ListItemIcon>
-                <PersonIcon fontSize="small" />
+                <PersonIcon fontSize="small" sx={{ color: '#6366f1' }} />
               </ListItemIcon>
-              Profile Settings
+              <Typography variant="body2" sx={{ fontWeight: 500, color: '#1F2937' }}>
+                Profile Settings
+              </Typography>
             </MenuItem>
             {isPGOwner && (
               <MenuItem
@@ -277,19 +312,39 @@ const Layout = ({ children }) => {
                   navigate('/settings/organization');
                   handleMenuClose();
                 }}
+                sx={{
+                  py: 1.5,
+                  px: 2,
+                  '&:hover': {
+                    bgcolor: 'rgba(99, 102, 241, 0.08)',
+                  },
+                }}
               >
                 <ListItemIcon>
-                  <SettingsIcon fontSize="small" />
+                  <SettingsIcon fontSize="small" sx={{ color: '#6366f1' }} />
                 </ListItemIcon>
-                Organization Settings
+                <Typography variant="body2" sx={{ fontWeight: 500, color: '#1F2937' }}>
+                  Organization Settings
+                </Typography>
               </MenuItem>
             )}
-            <Divider />
-            <MenuItem onClick={handleLogout}>
+            <Divider sx={{ my: 1 }} />
+            <MenuItem 
+              onClick={handleLogout}
+              sx={{
+                py: 1.5,
+                px: 2,
+                '&:hover': {
+                  bgcolor: 'rgba(239, 68, 68, 0.08)',
+                },
+              }}
+            >
               <ListItemIcon>
-                <LogoutIcon fontSize="small" />
+                <LogoutIcon fontSize="small" sx={{ color: '#EF4444' }} />
               </ListItemIcon>
-              Logout
+              <Typography variant="body2" sx={{ fontWeight: 500, color: '#EF4444' }}>
+                Logout
+              </Typography>
             </MenuItem>
           </Menu>
         </Toolbar>
@@ -452,6 +507,8 @@ const Layout = ({ children }) => {
           {children}
         </Container>
       </Box>
+
+      <CommandPalette open={commandPaletteOpen} setOpen={setCommandPaletteOpen} />
     </Box>
   );
 };
