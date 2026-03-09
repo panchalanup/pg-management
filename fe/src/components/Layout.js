@@ -131,10 +131,12 @@ const Layout = ({ children }) => {
         elevation={0}
         sx={{
           zIndex: (theme) => theme.zIndex.drawer + 1,
-          background: '#ffffff',
+          background: 'rgba(255, 255, 255, 0.8)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
           borderBottom: '1px solid',
-          borderColor: 'grey.200',
-          boxShadow: 'none',
+          borderColor: 'rgba(0, 0, 0, 0.06)',
+          boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
         }}
       >
         <Toolbar sx={{ minHeight: '64px !important', px: 3 }}>
@@ -168,8 +170,10 @@ const Layout = ({ children }) => {
             <IconButton
               sx={{
                 color: 'text.secondary',
+                transition: 'all 0.2s ease',
                 '&:hover': {
-                  bgcolor: 'grey.100',
+                  bgcolor: 'rgba(99, 102, 241, 0.08)',
+                  transform: 'scale(1.05)',
                 },
               }}
             >
@@ -216,8 +220,13 @@ const Layout = ({ children }) => {
                   fontWeight: 700,
                   fontSize: '0.9375rem',
                   border: '2px solid',
-                  borderColor: 'grey.100',
+                  borderColor: 'rgba(99, 102, 241, 0.1)',
                   boxShadow: '0 2px 8px rgba(99, 102, 241, 0.3)',
+                  transition: 'all 0.3s ease',
+                  '&:hover': {
+                    boxShadow: '0 4px 12px rgba(99, 102, 241, 0.4)',
+                    transform: 'scale(1.05)',
+                  },
                 }}
               >
                 {getInitials(user?.name)}
@@ -295,9 +304,9 @@ const Layout = ({ children }) => {
             width: drawerWidth,
             boxSizing: 'border-box',
             borderRight: '1px solid',
-            borderColor: 'grey.200',
+            borderColor: 'rgba(0, 0, 0, 0.06)',
             background: '#FFFFFF',
-            boxShadow: 'none',
+            boxShadow: '4px 0 20px rgba(0, 0, 0, 0.04)',
           },
         }}
       >
@@ -351,26 +360,34 @@ const Layout = ({ children }) => {
                             '&.Mui-selected': {
                               bgcolor: '#ECF2FF',
                               borderLeft: '4px solid #5D87FF',
+                              transform: 'scale(1.02)',
+                              boxShadow: '0 2px 8px rgba(93, 135, 255, 0.1)',
                               '&:hover': {
                                 bgcolor: '#E8EFFE',
+                                boxShadow: '0 4px 12px rgba(93, 135, 255, 0.15)',
                               },
                             },
                             '&:not(.Mui-selected)': {
                               bgcolor: 'transparent',
                               '&:hover': {
                                 bgcolor: '#F6F9FC',
+                                transform: 'translateX(2px)',
                               },
                             },
                           }}
                         >
-                          <ListItemIcon
-                            sx={{
-                              minWidth: 40,
-                              color: active ? '#5D87FF' : '#5A6C7D',
-                            }}
-                          >
-                            {item.icon}
-                          </ListItemIcon>
+                            <ListItemIcon
+                              sx={{
+                                minWidth: 40,
+                                color: active ? '#5D87FF' : '#5A6C7D',
+                                transition: 'transform 0.2s ease',
+                                '.Mui-selected &': {
+                                  transform: 'scale(1.1)',
+                                },
+                              }}
+                            >
+                              {item.icon}
+                            </ListItemIcon>
                           <ListItemText
                             primary={item.text}
                             primaryTypographyProps={{
@@ -389,15 +406,27 @@ const Layout = ({ children }) => {
           })}
         </Box>
 
-        <Box sx={{ mt: 'auto', p: 2, borderTop: '1px solid', borderColor: 'grey.200' }}>
+        <Box 
+          sx={{ 
+            mt: 'auto', 
+            p: 2, 
+            borderTop: '1px solid', 
+            borderColor: 'rgba(0, 0, 0, 0.08)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '100%',
+          }}
+        >
           <Typography 
             variant="caption" 
             sx={{ 
-              color: '#9CA3AF', 
+              color: '#6B7280', 
               display: 'block', 
               textAlign: 'center',
               fontWeight: 600,
-              fontSize: '0.625rem',
+              fontSize: '0.6875rem',
             }}
           >
             © 2026
@@ -405,11 +434,11 @@ const Layout = ({ children }) => {
           <Typography 
             variant="caption" 
             sx={{ 
-              color: '#D1D5DB', 
+              color: '#9CA3AF', 
               display: 'block', 
               textAlign: 'center',
-              fontSize: '0.5625rem',
-              mt: 0.25,
+              fontSize: '0.625rem',
+              mt: 0.5,
             }}
           >
             v1.0.0
